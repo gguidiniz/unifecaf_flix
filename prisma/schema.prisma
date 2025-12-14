@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+
+}
+
+model Filme {
+  id             Int      @id @default(autoincrement())
+  nome           String
+  sinopse        String   @db.Text
+  duracao        Int?     // Duration in minutes
+  data_lancamento DateTime
+  data_relancamento DateTime?
+  foto_capa      String?  // URL of the cover image
+  valor_unitario Decimal? @db.Decimal(10, 2)
+
+  @@map("tbl_filme")
+}
